@@ -6,15 +6,11 @@ A Chrome extension for virtual try-on of clothes. Upload your photo once; on a s
 
 Currently supports **Myntra** (tops, T-shirts, kurtas, kurta sets, dresses, sarees). Clothes only, no accessories.
 
-## Examples
+## Example
 
-Output of the pipeline from the playground: a stock photo of a man wearing a different sweater, with a model-worn shirt (left) and a kurta set (right) fitted onto him.
+Output of the pipeline from the playground: a stock photo of a man wearing a different sweater, with a model-worn shirt fitted onto him.
 
-| Shirt (top only) | Kurta set (full outfit) |
-| --- | --- |
-| <img src="docs/images/result-shirt.png" width="300"> | <img src="docs/images/result-kurta.png" width="300"> |
-
-Known weak spot: the kurta's left shoulder and sleeve are rebuilt from the mirrored side because the model's own arm hid them, and the collar edge is still rough.
+<img src="docs/images/result-shirt.png" width="300">
 
 ## How it works
 
