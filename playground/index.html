@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Try-On Playground</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 20px; background: #111; color: #eee; }
+    #status { margin: 8px 0; color: #9cf; min-height: 1.2em; }
+    .row { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+    .col { max-width: 560px; }
+    .wrap { position: relative; display: inline-block; }
+    canvas { max-width: 560px; height: auto; display: block; background: #222; }
+    #overlay { position: absolute; left: 0; top: 0; pointer-events: none; background: transparent; }
+    #labels { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; }
+    #labels label, .ctl { display: flex; align-items: center; gap: 4px; font-size: 13px; }
+    .sw { width: 12px; height: 12px; display: inline-block; border-radius: 2px; }
+    fieldset { border: 1px solid #444; margin: 8px 0; padding: 8px; }
+    legend { color: #aaa; font-size: 13px; }
+    .ctl { margin: 4px 0; }
+    .ctl input[type=range] { width: 180px; }
+  </style>
+</head>
+<body>
+  <h2>Virtual try-on playground</h2>
+  <div id="status">Idle</div>
+
+  <div class="row">
+    <div class="col">
+      <fieldset>
+        <legend>1. Your photo (full body, front-facing)</legend>
+        <input type="file" id="personFile" accept="image/*">
+        <div class="ctl"><input type="checkbox" id="showMasks"> show segmentation masks</div>
+        <div class="ctl"><input type="checkbox" id="lama"> AI background fill (LaMa, 93 MB on first use)</div>
+      </fieldset>
+      <div class="wrap">
+        <canvas id="photo"></canvas>
+        <canvas id="overlay"></canvas>
+      </div>
+      <div id="labels"></div>
+    </div>
+
+    <div class="col">
+      <fieldset>
+        <legend>2. Garment</legend>
+        <input type="file" id="garmentFile" accept="image/*">
+        <div class="ctl">
+          Type:
+          <select id="mode">
+            <option value="flat">Flat-lay / plain background</option>
+            <option value="model">Worn by a model</option>
+          </select>
+        </div>
+        <div class="ctl">
+          Covers:
+          <select id="cover">
+            <option value="auto">Auto-detect</option>
+            <option value="top">Top only (shirt, tee, top)</option>
+            <option value="full">Full outfit (kurta set, dress, saree)</option>
+          </select>
+        </div>
+        <div class="ctl">Background tolerance <input type="range" id="tol" min="10" max="120" value="40"> <span id="tolVal">40</span></div>
+      </fieldset>
+      <fieldset>
+        <legend>Fit</legend>
+        <div class="ctl">Width <input type="range" id="fitW" min="0.6" max="1.6" step="0.02" value="1"> <span id="fitWVal">1</span></div>
+        <div class="ctl">Length <input type="range" id="fitL" min="0.6" max="1.6" step="0.02" value="1"> <span id="fitLVal">1</span></div>
+        <div class="ctl">Vertical <input type="range" id="fitY" min="-0.3" max="0.3" step="0.01" value="0"> <span id="fitYVal">0</span></div>
+        <div class="ctl"><input type="checkbox" id="warp" checked> keypoint warp (model-worn garments)</div>
+        <div class="ctl"><input type="checkbox" id="tone" checked> match lighting &amp; colour</div>
+        <div class="ctl"><input type="checkbox" id="debug"> show keypoints</div>
+      </fieldset>
+      <canvas id="cutout" style="max-width:200px"></canvas>
+    </div>
+
+    <div class="col">
+      <strong>Result</strong>
+      <canvas id="result"></canvas>
+    </div>
+  </div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

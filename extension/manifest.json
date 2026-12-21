@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Try On Me",
+  "version": "0.1.0",
+  "description": "See yourself in clothes on shopping sites. Runs fully on your device; your photo never leaves the browser.",
+  "minimum_chrome_version": "116",
+  "permissions": ["storage", "unlimitedStorage", "offscreen"],
+  "host_permissions": ["https://assets.myntassets.com/*", "http://assets.myntassets.com/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_title": "Try On Me: set up your photo" },
+  "options_page": "options/options.html",
+  "content_scripts": [
+    {
+      "matches": ["https://www.myntra.com/*"],
+      "js": ["content/myntra.js", "content/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}

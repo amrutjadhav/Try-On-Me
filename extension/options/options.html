@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Try On Me: your photo</title>
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<main>
+  <h1>Try On Me</h1>
+  <p class="sub">Your photo and all processing stay on this device. Nothing is uploaded.</p>
+
+  <section>
+    <h2>Your photo</h2>
+    <p class="hint">Full body, front-facing, arms slightly away from the body, plain background works best.</p>
+    <div class="photo">
+      <img id="preview" alt="">
+      <div id="empty">No photo yet</div>
+    </div>
+    <label class="btn">Choose photo<input id="file" type="file" accept="image/*" hidden></label>
+    <p id="status" class="status"></p>
+  </section>
+
+  <section>
+    <h2>Settings</h2>
+    <label><input id="tone" type="checkbox"> Match lighting &amp; colour</label>
+    <label><input id="lama" type="checkbox"> AI background fill (better on busy backgrounds, 93 MB download, slower)</label>
+  </section>
+
+  <section>
+    <h2>Privacy</h2>
+    <p class="hint">Models are downloaded once (about 150 MB) and cached. Product images are fetched directly from the shop.</p>
+    <button id="delete" class="danger">Delete my photo, settings and models</button>
+  </section>
+</main>
+<script type="module" src="options.js"></script>
+</body>
+</html>

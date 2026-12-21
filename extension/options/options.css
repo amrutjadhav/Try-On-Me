@@ -1,0 +1,16 @@
+body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: #f6f6f7; color: #1d1d1f; }
+main { max-width: 560px; margin: 40px auto; padding: 0 20px; }
+h1 { margin: 0; font-size: 26px; }
+h2 { font-size: 17px; margin: 0 0 8px; }
+.sub, .hint { color: #666; margin: 4px 0 12px; }
+section { background: #fff; border-radius: 12px; padding: 20px; margin-top: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+section > label { display: block; margin: 6px 0; }
+.photo { width: 220px; height: 330px; border-radius: 10px; background: #eee; display: grid; place-items: center; overflow: hidden; margin-bottom: 12px; }
+.photo img { width: 100%; height: 100%; object-fit: contain; display: none; }
+.photo img.on { display: block; }
+#empty { color: #999; }
+.btn, button { display: inline-block; padding: 8px 16px; border-radius: 8px; border: 0; background: #ff3f6c; color: #fff; font: inherit; cursor: pointer; }
+button.danger { background: #fff; color: #c00; border: 1px solid #e3b4b4; }
+.status { min-height: 1.5em; color: #444; }
+.status.warn { color: #b25e00; }
+.status.ok { color: #137333; }
